@@ -113,14 +113,14 @@ img {
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
-  transition: width 0.3s, height 0.3s, border-color 0.3s, transform 0.1s linear;
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
   display: none;
 }
 
 @media (pointer: fine) {
 
-  .cursor,
-  .cursor-follower {
+  .cursor-ready .cursor,
+  .cursor-ready .cursor-follower {
     display: block;
   }
 }
@@ -1450,24 +1450,33 @@ input[type="radio"]:checked::before {
     bottom: 20px;
     right: 20px;
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+/* Reduced motion applies on every screen size (it was nested inside the
+   max-width: 768px query, so desktop users never got it). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 
-    .cursor,
-    .cursor-follower {
-      display: none !important;
-    }
+  .fade-up,
+  .reveal-text {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cursor,
+  .cursor-follower {
+    display: none !important;
   }
 }
 
@@ -1498,4 +1507,149 @@ input[type="radio"]:checked::before {
   text-align: center;
   margin-bottom: 0.5rem;
   color: #fbbf24;
+}
+/* ==========================================================================
+   Hidden attribute (used for the extra projects and the "View all" button)
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Built By + Skills
+   ========================================================================== */
+.builder {
+  padding: var(--section-padding);
+}
+
+.builder-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.builder-text {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+.builder-text p {
+  margin-bottom: 1.5rem;
+}
+
+.builder-text .section-title {
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.skills-panel {
+  padding: 2rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.skill-group h4 {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.chip-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-list li {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chip-list--small li {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 992px) {
+  .builder-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* ==========================================================================
+   AI & Open Source
+   ========================================================================== */
+.ai-projects {
+  padding: var(--section-padding);
+  background: var(--surface-color);
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.repo-card:hover,
+.repo-card:focus-visible {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.repo-card h3 {
+  font-size: 1.15rem;
+}
+
+.repo-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .repo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .repo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Visible keyboard focus everywhere (the custom cursor hides nothing for keyboard users) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.ai-projects .center-btn-wrapper {
+  margin-top: 3rem;
 }
