@@ -39,7 +39,7 @@ export function initCursor(doc = document, win = window) {
   }, { passive: true });
 
   // Event delegation also covers cards that are revealed later.
-  const selector = 'a, button, .project-card, .faq-item, .repo-card';
+  const selector = 'a, button, .project-card, .faq-item';
   doc.addEventListener('mouseover', (e) => {
     if (e.target.closest?.(selector)) {
       cursor.classList.add('active');

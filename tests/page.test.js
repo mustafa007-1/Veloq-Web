@@ -59,9 +59,9 @@ test('JSON-LD is valid JSON', () => {
   assert.doesNotThrow(() => JSON.parse(ld.textContent));
 });
 
-test('GitHub project links all point at mustafa007-1', () => {
+test('GitHub links all point at mustafa007-1', () => {
   const links = [...doc.querySelectorAll('a[href*="github.com"]')].map((a) => a.href);
-  assert.ok(links.length >= 8);
+  assert.ok(links.length >= 1);
   for (const href of links) assert.match(href, /^https:\/\/github\.com\/mustafa007-1(\/|\?|$)/);
 });
 
@@ -73,3 +73,10 @@ for (const page of ['privacy.html', 'terms.html']) {
     assert.ok(d.querySelector('a[href="/"]'));
   });
 }
+
+test('the footer carries the copyright and author credit', () => {
+  const footer = doc.querySelector('.footer-bottom').textContent.replace(/\s+/g, ' ');
+  assert.match(footer, /© \d{4} Mustafa Waheed · VELOQ\. ALL RIGHTS RESERVED\./);
+  assert.match(footer, /DESIGNED & DEVELOPED BY MUSTAFA WAHEED/);
+  assert.equal(doc.querySelector('meta[name="author"]').content, 'Mustafa Waheed');
+});

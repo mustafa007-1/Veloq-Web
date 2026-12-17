@@ -2,7 +2,7 @@
 
 **A digital agency website that doubles as the web portfolio of Mustafa Waheed**
 
-It presents VELOQ's services and process, shows every website Mustafa has built with a link to the live site, lists his skills and AI projects from GitHub, and turns the project-inquiry form into a ready-to-send WhatsApp message.
+It presents VELOQ's services and process, shows every website Mustafa has built with a link to the live site, lists his skills from GitHub, and turns the project-inquiry form into a ready-to-send WhatsApp message.
 
 [![Node.js CI](https://github.com/mustafa007-1/Veloq-Web/actions/workflows/node.js.yml/badge.svg)](https://github.com/mustafa007-1/Veloq-Web/actions/workflows/node.js.yml)
 ![Vite](https://img.shields.io/badge/Build-Vite%208-646CFF?logo=vite&logoColor=white)
@@ -30,6 +30,7 @@ BS Artificial Intelligence, Bahria University
 - [Testing](#testing)
 - [Limitations and next steps](#limitations-and-next-steps)
 - [Author](#author)
+- [Copyright](#copyright)
 - [Sources](#sources)
 
 ---
@@ -41,8 +42,7 @@ BS Artificial Intelligence, Bahria University
 | 1 | What can VELOQ build for me? | Six services, a seven-step process and an FAQ |
 | 2 | Has it built anything real? | Five live websites, each with a screenshot and a link to the site |
 | 3 | Who builds it, and with what? | A *Built by* section with Mustafa's skills, kept in line with his GitHub profile |
-| 4 | Does it do AI as well? | Eight AI and systems projects, each linking to its GitHub repository |
-| 5 | How do I start? | A short form that opens WhatsApp with the whole enquiry already written |
+| 4 | How do I start? | A short form that opens WhatsApp with the whole enquiry already written |
 
 There is no backend. The site is plain HTML, CSS and JavaScript, built by Vite into static files.
 
@@ -56,7 +56,7 @@ There is no backend. The site is plain HTML, CSS and JavaScript, built by Vite i
 | **Inquiry form** | Always said “Please allow pop-ups”, even when WhatsApp opened | Reports success, and falls back to the same tab if a pop-up is blocked |
 | Size of the images | 12.6 MB (three screenshots over 2 MB each) | 1.9 MB |
 | GitHub Actions | Failed on every push (`npm test` did not exist, Node 18 cannot run Vite 8) | Tests and build pass |
-| Automated tests | 0 | 23 |
+| Automated tests | 0 | 24 |
 | Known vulnerabilities in dependencies (`npm audit`) | 2 (1 critical) | 0 |
 
 ---
@@ -65,7 +65,7 @@ There is no backend. The site is plain HTML, CSS and JavaScript, built by Vite i
 
 - **Portfolio of live work.** HU Consultants, Top Marketing, SquareUp, DigitX and Retro Roller, each with an accurate description and a link to the deployed site.
 - **Built by + skills.** Web, AI/ML, systems and mobile skills, matching the tech stack on [github.com/mustafa007-1](https://github.com/mustafa007-1).
-- **AI and open source.** Cards for EmoVoice AI, PCS-AI, PC Troubleshooter, CartPole RL, the AQ-10 screening app, the Computer Vision labs, the Swarm Intelligence lab and the Parallel & Distributed Computing labs.
+- **Copyright.** Every page carries “© Mustafa Waheed · VELOQ” and a “Designed & developed by Mustafa Waheed” credit, and the repository has an all-rights-reserved [LICENSE](LICENSE).
 - **WhatsApp inquiry form.** Name, phone, email, company, needs, budget and details become one tidy message.
 - **Accessible.** The mobile menu closes with Escape and its links leave the Tab order while it is closed, FAQ answers are labelled by their questions, keyboard focus is always visible, and “reduce motion” turns animations off.
 - **Search and sharing.** Open Graph and Twitter cards, a canonical URL and schema.org data.
@@ -127,8 +127,6 @@ flowchart LR
 | DigitX | One-page product landing page | [digits-web-mustafa.vercel.app](https://digits-web-mustafa.vercel.app/) |
 | Retro Roller | Two-player pixel-art dice game | [retro-roller.vercel.app](https://retro-roller.vercel.app/) |
 
-![The AI and open-source section](docs/ai-projects.jpg)
-
 ---
 
 ## Tech stack
@@ -164,7 +162,8 @@ Veloq-Web/
 │   ├── page.test.js              # links, images, ids, accessibility basics
 │   ├── app.test.js               # menu, FAQ, "View all", navbar, form in jsdom
 │   └── build.test.js             # the production build has all pages
-├── docs/                         # images for this README
+├── docs/                         # image for this README
+├── LICENSE                       # copyright, all rights reserved
 └── .github/workflows/node.js.yml # tests and build on every push
 ```
 
@@ -209,10 +208,10 @@ npm test
 | Suite | What it checks | Tests |
 |---|---|---|
 | `whatsapp.test.js` | Every field in the message, fallbacks, no stray spaces, URL encoding | 4 |
-| `page.test.js` | In-page links, images, `rel="noopener"`, unique ids, FAQ labels, JSON-LD, GitHub links, both legal pages | 11 |
+| `page.test.js` | In-page links, images, `rel="noopener"`, unique ids, FAQ labels, JSON-LD, GitHub links, copyright credit, both legal pages | 12 |
 | `app.test.js` | Mobile menu and Escape, FAQ, “View all work”, navbar on load, form success and blocked pop-up | 7 |
 | `build.test.js` | The production build contains index, privacy and terms | 1 |
-| **Total** | | **23** |
+| **Total** | | **24** |
 
 The tests do not check how the pages look. That was checked by hand in Chromium at desktop and phone sizes.
 
@@ -231,6 +230,12 @@ The tests do not check how the pages look. That was checked by hand in Chromium 
 ## Author
 
 **Mustafa Waheed** · 01-136232-101 · [@mustafa007-1](https://github.com/mustafa007-1) · [LinkedIn](https://www.linkedin.com/in/mustafawaheed) · BS Artificial Intelligence, Bahria University
+
+---
+
+## Copyright
+
+© 2026 Mustafa Waheed. All rights reserved. The code is public to view, but copying or reusing it needs written permission. See [LICENSE](LICENSE).
 
 ---
 

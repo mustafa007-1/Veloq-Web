@@ -1586,56 +1586,6 @@ input[type="radio"]:checked::before {
   }
 }
 
-/* ==========================================================================
-   AI & Open Source
-   ========================================================================== */
-.ai-projects {
-  padding: var(--section-padding);
-  background: var(--surface-color);
-}
-
-.repo-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-.repo-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.75rem;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.repo-card:hover,
-.repo-card:focus-visible {
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-4px);
-}
-
-.repo-card h3 {
-  font-size: 1.15rem;
-}
-
-.repo-card p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  flex: 1;
-}
-
-@media (min-width: 768px) {
-  .repo-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1200px) {
-  .repo-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 /* Visible keyboard focus everywhere (the custom cursor hides nothing for keyboard users) */
 a:focus-visible,
 button:focus-visible,
@@ -1650,6 +1600,8 @@ textarea:focus-visible {
   cursor: default;
 }
 
-.ai-projects .center-btn-wrapper {
-  margin-top: 3rem;
+
+.footer-bottom a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
